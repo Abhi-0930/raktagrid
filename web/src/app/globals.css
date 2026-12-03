@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens (light) ───────────────────────── */
+@theme {
+  --color-blood: #e63946; /* brand vermillion: fills, large text */
+  --color-blood-ink: #cf2a3a; /* small red text on white (AA) */
+  --color-blood-deep: #a91d2b;
+  --color-blush: #fdecee; /* soft red tint surfaces */
+  --color-silver: #e2e8f0; /* frosted silver: borders, chips */
+  --color-ink: #0b0d12; /* primary text */
+  --color-mist: #f6f7f9; /* alternate section background */
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  background: #ffffff;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-blood);
+  color: #fff;
+}
+
+/* Inputs (.field) show focus with their own border only — no second outline. */
+:focus-visible:not(.field) {
+  outline: 2px solid var(--color-blood);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* frosted card on light surfaces */
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid var(--color-silver);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow:
+      0 1px 2px rgb(15 23 42 / 0.04),
+      0 24px 48px -24px rgb(15 23 42 / 0.14);
+  }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-silver);
+    box-shadow:
+      0 1px 2px rgb(15 23 42 / 0.04),
+      0 12px 32px -18px rgb(15 23 42 / 0.12);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-blood-ink);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* Bold, large label keeps white-on-red legible (WCAG large text). */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 3.5rem;
+    padding-inline: 1.75rem;
+    border-radius: 999px;
+    background: var(--color-blood);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    letter-spacing: -0.01em;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
+    transition: background 0.2s;
+  }
+  .btn-primary:hover {
+    background: #d92f3d;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 3.5rem;
+    padding-inline: 1.6rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    border: 1px solid var(--color-silver);
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: #cbd5e1;
+    background: var(--color-mist);
+  }
+
+  /* plain input: one border, nothing else */
+  .field {
+    width: 100%;
+    height: 3rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition: border-color 0.15s;
+  }
+  .field::placeholder {
+    color: #94a3b8;
+  }
+  .field:hover {
+    border-color: #94a3b8;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-blood);
+  }
+}
+
+/* ───────────────────────── Atmosphere ───────────────────────── */
+.bg-dots {
+  background-image: radial-gradient(rgb(15 23 42 / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.blush-glow {
+  background: radial-gradient(closest-side, rgb(230 57 70 / 0.16), rgb(230 57 70 / 0) 70%);
+}
+
+.text-gradient-red {
+  background: linear-gradient(100deg, #e63946 0%, #f06470 55%, #a91d2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes ping-soft {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.animate-ping-soft {
+  animation: ping-soft 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-pinned {
+    display: none !important;
+  }
+  .how-list {
+    display: block !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
